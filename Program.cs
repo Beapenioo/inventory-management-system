@@ -28,3 +28,8 @@ catch(Exception e)
 }
 Console.WriteLine(product1.Stock);
 
+
+OrderProcessor orderprocessor1 = new OrderProcessor();
+
+orderprocessor1.PlaceOrder(product1, 1000);
+orderprocessor1.PlaceOrder(product2, 10);
