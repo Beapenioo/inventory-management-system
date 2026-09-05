@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 class Product
 {
     public string Name { get; private set; }

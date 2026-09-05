@@ -22,7 +22,7 @@ try
 {
     product1.RemoveStock(100000);
 }
-catch(Exception e)
+catch (Exception e)
 {
     Console.WriteLine(e);
 }
@@ -33,3 +33,17 @@ OrderProcessor orderprocessor1 = new OrderProcessor();
 
 orderprocessor1.PlaceOrder(product1, 1000);
 orderprocessor1.PlaceOrder(product2, 10);
+
+
+Product product3 = new PerishableProduct("C", 250.0, 25, "12.10.2027");
+
+Product product4 = new ElectronicProduct("D", 500.50, 30, 6);
+
+List<Product> products = new List<Product>();
+products.Add(product3);
+products.Add(product4);
+
+foreach (Product p in products)
+{
+    Console.WriteLine(p.ToString());
+}
