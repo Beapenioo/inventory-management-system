@@ -1,5 +1,10 @@
 class OrderProcessor
 {
+    private NotificationService notification;
+    public OrderProcessor(NotificationService notificationService)
+    {
+        notification = notificationService;
+    }
     private bool CheckStock(Product product, int amount)
     {
         if (product.Stock >= amount) return true;
@@ -29,6 +34,8 @@ class OrderProcessor
             RemoveStock(p, quantity);
             Console.WriteLine(CreateInvoice());
             Console.WriteLine($"Total Price: {price}");
+
+            notification.SendOrderConfirmation("Order is placed.");
 
         }
         else
