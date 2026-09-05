@@ -47,3 +47,8 @@ foreach (Product p in products)
 {
     Console.WriteLine(p.ToString());
 }
+
+Store store = new Store();
+store.AddProduct(product3);
+store.AddProduct(product4);
+store.ListProducts();
