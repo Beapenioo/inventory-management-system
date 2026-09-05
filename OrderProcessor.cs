@@ -1,7 +1,7 @@
 class OrderProcessor
 {
-    private NotificationService notification;
-    public OrderProcessor(NotificationService notificationService)
+    private INotificationService notification;
+    public OrderProcessor(INotificationService notificationService)
     {
         notification = notificationService;
     }

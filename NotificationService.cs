@@ -1,4 +1,4 @@
-class NotificationService
+class NotificationService : INotificationService
 {
     public void SendOrderConfirmation(string message)
     {
