@@ -1,4 +1,6 @@
-﻿Product product1 = new Product("A", 200.0, 15);
+﻿using System.Linq.Expressions;
+
+Product product1 = new Product("A", 200.0, 15);
 
 Product product2 = new Product("B", 300.50, 90);
 
@@ -36,7 +38,7 @@ orderprocessor1.PlaceOrder(product1, 1000);
 orderprocessor1.PlaceOrder(product2, 10);
 
 
-Product product3 = new PerishableProduct("C", 250.0, 25, "12.10.2027");
+Product product3 = new PerishableProduct("C", 250.0, 25, new DateTime(2027, 10, 12));
 
 Product product4 = new ElectronicProduct("D", 500.50, 30, 6);
 
@@ -53,3 +55,4 @@ Store store = new Store();
 store.AddProduct(product3);
 store.AddProduct(product4);
 store.ListProducts();
+

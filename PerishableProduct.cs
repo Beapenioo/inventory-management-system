@@ -1,7 +1,7 @@
 class PerishableProduct : Product
 {
-    public string? ExpiryDate { get; set; }
-    public PerishableProduct(string name, double price, int stock, string expiryDate) : base(name, price, stock)
+    public DateTime ExpiryDate { get; set; }
+    public PerishableProduct(string name, double price, int stock, DateTime expiryDate) : base(name, price, stock)
     {
         ExpiryDate = expiryDate;
     }
@@ -9,5 +9,13 @@ class PerishableProduct : Product
     public override string ToString()
     {
         return $"Name: {Name}, Price: {Price}, Stock: {Stock}, Date: {ExpiryDate}";
+    }
+
+    public override void Discount()
+    {
+        if ((ExpiryDate - DateTime.Now).TotalDays <= 30)
+        {
+            Console.WriteLine("There is %50 discount in this product.");
+        }
     }
 }

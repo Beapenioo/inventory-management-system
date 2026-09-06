@@ -10,4 +10,12 @@ class ElectronicProduct : Product
     {
         return $"Name: {Name}, Price: {Price}, Stock: {Stock}, Warranty Months: {WarrantyMonts}";
     }
+
+    public override void Discount()
+    {
+        if (WarrantyMonts < 3)
+        {
+            Console.WriteLine("There is %50 discount in this product.");
+        }
+    }
 }

@@ -31,8 +31,8 @@ class OrderProcessor
             double price = CalculateTotalPrice(p, quantity);
             RemoveStock(p, quantity);
             Console.WriteLine(invoiceService.CreateInvoice());
+            p.Discount();
             Console.WriteLine($"Total Price: {price}");
-
             notification.SendOrderConfirmation("Order is placed.");
 
         }

@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Microsoft.VisualBasic;
 class Product
 {
     public string Name { get; private set; }
@@ -44,5 +45,9 @@ class Product
     }
 
 
+    public virtual void Discount()
+    {
+
+    }
 
 }
