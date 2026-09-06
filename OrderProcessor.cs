@@ -1,9 +1,12 @@
 class OrderProcessor
 {
     private INotificationService notification;
-    public OrderProcessor(INotificationService notificationService)
+    private InvoiceService invoiceService;
+
+    public OrderProcessor(INotificationService notificationService, InvoiceService invoiceService)
     {
         notification = notificationService;
+        this.invoiceService = invoiceService;
     }
     private bool CheckStock(Product product, int amount)
     {
@@ -21,18 +24,13 @@ class OrderProcessor
         p.RemoveStock(quantity);
     }
 
-    private string CreateInvoice()
-    {
-        return "Invoice is created.";
-    }
-
     public void PlaceOrder(Product p, int quantity)
     {
         if (CheckStock(p, quantity))
         {
             double price = CalculateTotalPrice(p, quantity);
             RemoveStock(p, quantity);
-            Console.WriteLine(CreateInvoice());
+            Console.WriteLine(invoiceService.CreateInvoice());
             Console.WriteLine($"Total Price: {price}");
 
             notification.SendOrderConfirmation("Order is placed.");

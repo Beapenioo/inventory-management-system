@@ -29,7 +29,8 @@ catch (Exception e)
 Console.WriteLine(product1.Stock);
 
 NotificationService nw = new NotificationService();
-OrderProcessor orderprocessor1 = new OrderProcessor(nw);
+InvoiceService invoiceService = new InvoiceService();
+OrderProcessor orderprocessor1 = new OrderProcessor(nw, invoiceService);
 
 orderprocessor1.PlaceOrder(product1, 1000);
 orderprocessor1.PlaceOrder(product2, 10);
